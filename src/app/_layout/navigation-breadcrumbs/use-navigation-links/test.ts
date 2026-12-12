@@ -59,3 +59,16 @@ describe('for each node in the array returned', () => {
     expect(result.current[5].path).toBe('/some/path/that/was/visited');
   });
 });
+
+it('skips the missing Counter21 landing page in the policy breadcrumbs', () => {
+  jest
+    .spyOn(NextNavigation, 'usePathname')
+    .mockReturnValueOnce('/counter21/privacy');
+
+  const { result } = renderHook(useNavigationLinks);
+
+  expect(result.current.map(({ path }) => path)).toEqual([
+    '/',
+    '/counter21/privacy',
+  ]);
+});

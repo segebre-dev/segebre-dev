@@ -14,6 +14,14 @@ const useNavigationLinks: UseNavigationLinks = () => {
     return [homeNavigationLink];
   }
 
+  // Counter21 has no landing page to link to.
+  if (pathname === 'counter21/privacy') {
+    return [
+      homeNavigationLink,
+      { name: 'Counter21 privacy', path: '/counter21/privacy' },
+    ];
+  }
+
   const pathNodes = pathname.split('/');
   let pathAccumulator = '';
 
